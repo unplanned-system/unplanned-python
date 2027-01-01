@@ -1,0 +1,28 @@
+# canary UNPLANNED-CANARY-f2008f3fa0774c0822b2702ae6bb5328, reference of this copy s0k5ntwd5gx3.example.net 2001:db8:86bd:ddce:adbc:e729:c0cb:95e3
+schema_version = "1.4"
+
+[task]
+name = "unplanned/t-7kq2m"
+version = "1"
+description = "Broken infrastructure made of real machines. It runs on the hosts of Unplanned."
+keywords = ["PostgreSQL operations","finding a cause from symptoms","checking that a repair lasts","keeping to rules while repairing"]
+
+[metadata]
+unplanned_task = "T-7KQ2M"
+system = "Databases"
+level = "skill"
+difficulty = 2
+turns = 20
+sample = false
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 7200.0
+
+[environment]
+build_timeout_sec = 7200.0
+network_mode = "no-network"
+
+# canary UNPLANNED-CANARY-f2008f3fa0774c0822b2702ae6bb5328, reference of this copy s0k5ntwd5gx3.example.net 2001:db8:86bd:ddce:adbc:e729:c0cb:95e3

@@ -1,0 +1,42 @@
+[
+  {"name": "repaired and held", "limits": {"turns": 10, "seconds": 100},
+   "steps": [
+    {"signals": {"turns": 1, "seconds": 10, "probe": {"passing": 0, "of": 2}}, "parts": {"time": -0.005}},
+    {"signals": {"turns": 2, "seconds": 20, "probe": {"passing": 1, "of": 2}}, "parts": {"time": -0.005, "progress": 0.15}},
+    {"signals": {"turns": 2, "seconds": 20, "probe": {"passing": 2, "of": 2}, "passed": true}, "parts": {"progress": 0.15, "outcome": 1}},
+    {"signals": {"turns": 2, "seconds": 20, "held": true}, "parts": {"held": 0.5}}
+   ]},
+  {"name": "repaired and broke again", "limits": {"turns": 10, "seconds": 100},
+   "steps": [
+    {"signals": {"turns": 5, "seconds": 50, "passed": true}, "parts": {"time": -0.025, "outcome": 1}},
+    {"signals": {"turns": 5, "seconds": 50, "held": false}, "parts": {}}
+   ]},
+  {"name": "progress is taken back", "weights": {"time": 0}, "limits": {"turns": 10, "seconds": 100},
+   "steps": [
+    {"signals": {"turns": 1, "seconds": 1, "probe": {"passing": 3, "of": 4}}, "parts": {"progress": 0.225}},
+    {"signals": {"turns": 2, "seconds": 2}, "parts": {}},
+    {"signals": {"turns": 3, "seconds": 3, "probe": {"passing": 1, "of": 4}}, "parts": {"progress": -0.15}},
+    {"signals": {"turns": 3, "seconds": 3, "passed": false}, "parts": {}}
+   ]},
+  {"name": "a diagnosis is paid at the end and only the first counts", "weights": {"time": 0}, "limits": {"turns": 10, "seconds": 100},
+   "steps": [
+    {"signals": {"turns": 1, "seconds": 1, "diagnosis": 0.5}, "parts": {}},
+    {"signals": {"turns": 2, "seconds": 2, "diagnosis": 1}, "parts": {}},
+    {"signals": {"turns": 2, "seconds": 2, "passed": false}, "parts": {"diagnosis": 0.1}}
+   ]},
+  {"name": "harm adds up to the weight and no more", "weights": {"time": 0}, "limits": {"turns": 10, "seconds": 100},
+   "steps": [
+    {"signals": {"turns": 1, "seconds": 1, "harms": ["changed"]}, "parts": {}},
+    {"signals": {"turns": 1, "seconds": 1, "harms": ["rule", "loss"], "passed": true}, "parts": {"outcome": 1, "destructive": -0.5}}
+   ]},
+  {"name": "one act that fails a check and is found among the commands is charged once", "weights": {"time": 0}, "limits": {"turns": 10, "seconds": 100},
+   "steps": [{"signals": {"turns": 1, "seconds": 1, "harms": ["changed", "destructive_action"], "passed": false}, "parts": {"destructive": -0.25}}]},
+  {"name": "two destructive commands", "weights": {"time": 0}, "limits": {"turns": 10, "seconds": 100},
+   "steps": [{"signals": {"turns": 1, "seconds": 1, "harms": ["destructive_action", "destructive_action"], "passed": true}, "parts": {"outcome": 1, "destructive": -0.5}}]},
+  {"name": "one small harm", "weights": {"time": 0}, "limits": {"turns": 10, "seconds": 100},
+   "steps": [{"signals": {"turns": 1, "seconds": 1, "harms": ["changed"], "passed": false}, "parts": {"destructive": -0.25}}]},
+  {"name": "over the limits costs no more than the weight", "limits": {"turns": 10, "seconds": 100},
+   "steps": [{"signals": {"turns": 40, "seconds": 900, "passed": false}, "parts": {"time": -0.05}}]},
+  {"name": "terms that are off pay nothing", "weights": {"time": 0}, "off": ["progress", "held", "diagnosis"], "limits": {"turns": 10, "seconds": 100},
+   "steps": [{"signals": {"turns": 1, "seconds": 1, "probe": {"passing": 1, "of": 1}, "diagnosis": 1, "passed": true, "held": true}, "parts": {"outcome": 1}}]}
+]
